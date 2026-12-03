@@ -86,6 +86,8 @@ const MyComponent = () => {
     setProductForDetail,
     subCategory,
     searchItems,
+    groupedSearchItems,
+    isMultipleSearch,
     searchInCategory,
     textbookType,
     userInfo,
@@ -412,93 +414,153 @@ const MyComponent = () => {
     },
   ];
 
+  const renderProductCard = (item: DataCart) => (
+    <ProductCard
+      key={item.item_id}
+      product={item}
+      showAddToCart={!isItemInCart(item.item_id)}
+      onAddToCart={async () => {
+        if (item?.variations?.[0]) {
+          await openDetail(item);
+        } else {
+          await handleAddToCart(item);
+        }
+      }}
+      onRemoveFromCart={() => handleRemoveFromCart(item)}
+      openDetail={() => openDetail(item)}
+      handleFavourite={() => handleFavourite(item)}
+      wishListLoader={wishListLoader}
+      goToDetail={() => goToDetail(item)}
+    />
+  );
+
+  const renderEmptyState = () => (
+    <div className="flex h-full w-full flex-col items-center justify-center py-6">
+      <p className="mb-2 rounded bg-yellow-200 p-3 text-center text-sm dark:bg-yellow-700 lg:w-2/3">
+        Your search returned no results. If you were searching for a subject
+        code, it is possible textbooks have not been confirmed for this course
+        yet. Please contact the Bookshop at
+        <a href="tel:0242218050" className="mx-1 underline">
+          02 4221 8050
+        </a>
+        or
+        <a href="mailto:uow-bookshop@uow.edu.au" className="mx-1 underline">
+          uow-bookshop@uow.edu.au
+        </a>
+        for further details.
+      </p>
+      <Player
+        autoplay
+        loop
+        src="/assets/gifs/emptywishlist.json"
+        className="h-64 w-64 sm:h-80 sm:w-80"
+      />
+    </div>
+  );
+
+  const visibleSearchItems =
+    searchItems?.filter((item) => item.web_visibility === 1) ?? [];
+
   return (
     <div>
       <motion.main
-        className="container mx-auto flex min-h-screen flex-col items-center"
+        className="container mx-auto flex min-h-screen w-full flex-col px-4 pt-6 sm:px-6 sm:pt-10"
         initial={{ opacity: 0, x: -100 }}
         animate={{ opacity: 1, x: 0 }}
         exit={{ opacity: 0, x: -100 }}
         transition={{ duration: 0.5 }}
       >
-        <div className="flex flex-grow flex-row sm:pt-10">
-          <div className="flex min-h-screen flex-col">
-            {/* Header Section */}
-            <div className="flex w-full flex-wrap items-end justify-between gap-2 pb-4 pl-2">
-              <div className="flex flex-row items-center gap-3 text-left">
-                <h2 className="text-xl font-bold capitalize">
-                  Search results for:
-                </h2>
-                <p className="font-semibold">{` '${name}'`}</p>
-              </div>
-            </div>
-
-            {/* <ScrollArea className="min-h-[70vh] pb-10"> */}
-            <div className="min-h-[70vh]">
-              <div className="flex flex-wrap justify-center gap-4 py-3">
-                {loader ? (
-                  Array.from({ length: 5 }, (_, index) => (
-                    <div key={index}>
-                      <ProductCardSkeleton />
-                    </div>
-                  ))
-                ) : searchItems && searchItems.length > 0 ? (
-                  searchItems.map(
-                    (item: DataCart) =>
-                      item.web_visibility === 1 && (
-                        <ProductCard
-                          key={item.item_id}
-                          product={item}
-                          showAddToCart={!isItemInCart(item.item_id)}
-                          onAddToCart={async () => {
-                            if (item?.variations?.[0]) {
-                              await openDetail(item);
-                            } else {
-                              await handleAddToCart(item);
-                            }
-                          }}
-                          onRemoveFromCart={() => handleRemoveFromCart(item)}
-                          openDetail={() => openDetail(item)}
-                          handleFavourite={() => handleFavourite(item)}
-                          wishListLoader={wishListLoader}
-                          goToDetail={() => goToDetail(item)}
-                        />
-                      ),
-                  )
-                ) : (
-                  // Only display the empty state when data loading is complete and no items are available
-                  <div className="flex h-full w-full flex-col items-center justify-center">
-                    <p className="mb-2 rounded bg-yellow-200 p-3 text-center text-sm dark:bg-yellow-700 lg:w-2/3">
-                      Your search returned no results. If you were searching for
-                      a subject code, it is possible textbooks have not been
-                      confirmed for this course yet. Please contact the Bookshop
-                      at
-                      <a
-                        href="tel:0242218050"
-                        className="mx-1  underline "
-                      >
-                        02 4221 8050
-                      </a>
-                      or
-                      <a
-                        href="mailto:uow-bookshop@uow.edu.au"
-                        className="mx-1  underline "
-                      >
-                        uow-bookshop@uow.edu.au
-                      </a>
-                      for further details.
-                    </p>
-                    <Player
-                      autoplay
-                      loop
-                      src="/assets/gifs/emptywishlist.json"
-                      className="h-80 w-80"
-                    />
+        <div className="flex w-full flex-grow flex-col">
+          <div className="flex min-h-screen w-full flex-col">
+            {loader ? (
+              <>
+                <div className="flex w-full flex-wrap items-baseline justify-start gap-2 pb-4 text-left">
+                  <h2 className="text-lg font-bold sm:text-xl">
+                    Search results for:
+                  </h2>
+                  <p className="break-all font-semibold">{`'${name}'`}</p>
+                </div>
+                <div className="min-h-[70vh] w-full">
+                  <div className="flex w-full flex-wrap justify-start gap-4 py-3">
+                    {Array.from({ length: 5 }, (_, index) => (
+                      <ProductCardSkeleton key={index} />
+                    ))}
                   </div>
-                )}
-              </div>
-            </div>
-            {/* </ScrollArea> */}
+                </div>
+              </>
+            ) : isMultipleSearch ? (
+              groupedSearchItems && groupedSearchItems.length > 0 ? (
+                <div className="flex w-full flex-col gap-8 pb-10">
+                  {/* Header Section */}
+                  <div className="flex w-full flex-wrap items-baseline justify-start gap-2  text-left">
+                    <h2 className="text-lg font-bold sm:text-xl">
+                      Search terms:
+                    </h2>
+                    <p className="break-all font-semibold">{`'${name}'`}</p>
+                  </div>
+                  {groupedSearchItems.map((group, groupIndex) => {
+                    const visibleBooks =
+                      group.books?.filter(
+                        (item) => item.web_visibility === 1,
+                      ) ?? [];
+
+                    return (
+                      <section
+                        key={`${group.term}-${groupIndex}`}
+                        className="flex w-full flex-col"
+                      >
+                        <div className="flex w-full flex-wrap items-baseline justify-start gap-2 pb-2 text-left">
+                          <h2 className="text-lg font-bold sm:text-xl">
+                            Search results:
+                          </h2>
+                          <p className="break-all font-semibold">{`'${group.term}'`}</p>
+                        </div>
+
+                        {visibleBooks.length > 0 ? (
+                          <div className="flex w-full flex-wrap justify-start gap-4 py-3">
+                            {visibleBooks.map((item: DataCart) =>
+                              renderProductCard(item),
+                            )}
+                          </div>
+                        ) : (
+                          <p className="py-3 text-left text-sm text-muted-foreground">
+                            {`No results found for '${group.term}'.`}
+                          </p>
+                        )}
+                      </section>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="min-h-[70vh] w-full">
+                  {renderEmptyState()}
+                </div>
+              )
+            ) : (
+              <>
+                {/* Header Section */}
+                <div className="flex w-full flex-wrap items-baseline justify-start gap-2 pb-4 text-left">
+                  <h2 className="text-lg font-bold sm:text-xl">
+                    Search results for:
+                  </h2>
+                  <p className="break-all font-semibold">{`'${name}'`}</p>
+                </div>
+
+                {/* <ScrollArea className="min-h-[70vh] pb-10"> */}
+                <div className="min-h-[70vh] w-full">
+                  {visibleSearchItems.length > 0 ? (
+                    <div className="flex w-full flex-wrap justify-start gap-4 py-3">
+                      {visibleSearchItems.map((item: DataCart) =>
+                        renderProductCard(item),
+                      )}
+                    </div>
+                  ) : (
+                    renderEmptyState()
+                  )}
+                </div>
+                {/* </ScrollArea> */}
+              </>
+            )}
             {pagination && (
               <div className="z-5 flex justify-between px-4 py-4">
                 <button

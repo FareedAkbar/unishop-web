@@ -49,7 +49,10 @@ import type {
 } from "~/types/favourite";
 import { getProductTags } from "~/_actions/product_tags";
 import type { ApiResponseStatus, ItemSpecialTag } from "~/types/productTags";
-import { getItemsBySearch } from "~/_actions/getitemsbycategory";
+import {
+  getItemsBySearch,
+  type GroupedSearchData,
+} from "~/_actions/getitemsbycategory";
 import { getTextBookTypeData } from "~/_actions/meta_actions";
 import { type TextBookApiResponse, type TextbookType } from "~/types/textbookType";
 import type TaxCalculationApiResponse from "~/types/taxCalculationApiResponse";
@@ -122,6 +125,8 @@ interface AuthContextProps {
   addBillingAddress: (data: address[] | null) => void;
   searchInCategory: (value: string, id: string) => Promise<boolean>;
   searchItems: DataCart[];
+  groupedSearchItems: GroupedSearchData[];
+  isMultipleSearch: boolean;
   textbookType: TextbookType[] | null;
   getTextBookType: () => Promise<boolean | void>;
   checkEmail: (email: string) => Promise<{ status: boolean; message: string }>;
@@ -149,6 +154,10 @@ const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
   const [themeMode, setThemeMode] = useState<string>("");
   const [cartItems, setItems] = useState<DataCart[]>([]);
   const [searchItems, setSearchItems] = useState<DataCart[]>([]);
+  const [groupedSearchItems, setGroupedSearchItems] = useState<
+    GroupedSearchData[]
+  >([]);
+  const [isMultipleSearch, setIsMultipleSearch] = useState<boolean>(false);
   const [favItems, setFavItems] = useState<DataCart[]>([]);
   const [orderTransactionData, setOrderTransactionData] =
     useState<transactionData | null>(null);
@@ -389,6 +398,8 @@ const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
     // meta: PaginationData;
     data: DataCart[];
     status: boolean;
+    is_multiple?: boolean;
+    grouped_data?: GroupedSearchData[];
   }
   const searchInCategory = async (
     value: string,
@@ -396,13 +407,21 @@ const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
   ): Promise<boolean> => {
     const response = await getItemsBySearch(value, id);
 
-    if (typeof response == "string") return false;
+    if (typeof response == "string" || typeof response == "boolean") {
+      return false;
+    }
 
-    const responsePayload: { status: boolean; data: DataCart[] } =
-      response as ApiResponse;
+    const responsePayload = response as ApiResponse;
     if (!responsePayload.status) return false;
     console.log(responsePayload.data, "ddd");
-    setSearchItems(responsePayload.data);
+    setSearchItems(responsePayload.data ?? []);
+    const isMultiple = Boolean(responsePayload.is_multiple);
+    setIsMultipleSearch(isMultiple);
+    setGroupedSearchItems(
+      isMultiple && Array.isArray(responsePayload.grouped_data)
+        ? responsePayload.grouped_data
+        : [],
+    );
 
     return true;
   };
@@ -1036,6 +1055,8 @@ const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
         addBillingAddress,
         searchInCategory,
         searchItems,
+        groupedSearchItems,
+        isMultipleSearch,
         getTextBookType,
         textbookType,
         totalAfterCalculation,
