@@ -4,11 +4,18 @@ import type DataCart from '~/types/book';
 import type { Pagination } from '~/types/pagination';
 import { type SpecialItemsApiResponse } from '~/types/specialItems';
 
+export interface GroupedSearchData {
+    term: string;
+    books: DataCart[];
+}
+
 interface ApiResponse {
     // meta: PaginationData; 
     data: DataCart[];
     meta: Pagination;
     status: boolean;
+    is_multiple?: boolean;
+    grouped_data?: GroupedSearchData[];
 }
 
 const requestOptions: RequestInit = {
