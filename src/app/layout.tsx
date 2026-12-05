@@ -7,6 +7,8 @@ import { AuthProvider } from "~/Context/AuthContext";
 import { Toaster } from "~/components/ui/toaster";
 import { Suspense } from "react";
 import { ThemeInitializer } from "~/components/ThemeInitializer";
+import { getTypography } from "~/_actions/content";
+import type { TypographySettings } from "~/types/content";
 
 const ramaslab = localFont({
   src: "../fonts/ramaslab.otf",
@@ -47,12 +49,109 @@ export const metadata: Metadata = {
   icons: [{ rel: "icon", url: "/favicon.ico" }],
 };
 
-export default function RootLayout({
+const LOCAL_OR_SYSTEM_FONTS = new Set([
+  "rama slab",
+  "weissenhof grotesk",
+  "helvetica neue",
+  "helvetica",
+  "arial",
+  "sans-serif",
+  "serif",
+  "monospace",
+  "system-ui",
+]);
+
+function resolveFontFamily(family: string | undefined, fallback: string): string {
+  const trimmed = family?.trim();
+  if (!trimmed) return fallback;
+
+  const lower = trimmed.toLowerCase();
+  if (lower === "rama slab") return `var(--font-ramaslab), serif`;
+  if (lower === "weissenhof grotesk") return `var(--font-weissenhof), sans-serif`;
+
+  return `"${trimmed}", ${fallback}`;
+}
+
+function buildGoogleFontsUrl(typography: TypographySettings | null): string | null {
+  if (!typography) return null;
+
+  const candidates = [
+    typography.heading_font_family,
+    typography.subheading_font_family,
+    typography.paragraph_font_family,
+  ];
+
+  const uniqueFamilies = Array.from(
+    new Set(
+      candidates
+        .map((f) => f?.trim())
+        .filter(
+          (f): f is string =>
+            Boolean(f) && !LOCAL_OR_SYSTEM_FONTS.has(f.toLowerCase()),
+        ),
+    ),
+  );
+
+  if (uniqueFamilies.length === 0) return null;
+
+  const params = uniqueFamilies
+    .map(
+      (family) =>
+        `family=${encodeURIComponent(family).replace(/%20/g, "+")}:wght@300;400;500;600;700;800;900`,
+    )
+    .join("&");
+
+  return `https://fonts.googleapis.com/css2?${params}&display=swap`;
+}
+
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const typography = await getTypography();
+  const googleFontsUrl = buildGoogleFontsUrl(typography);
+
+  const typographyStyle = typography
+    ? ({
+        "--typo-heading-font": resolveFontFamily(
+          typography.heading_font_family,
+          "var(--font-ramaslab), serif",
+        ),
+        "--typo-heading-size": typography.heading_font_size,
+        "--typo-heading-weight": typography.heading_font_weight,
+        "--typo-heading-line-height": typography.heading_line_height,
+        "--typo-heading-letter-spacing": typography.heading_letter_spacing,
+        "--typo-heading-color": typography.heading_color,
+        "--typo-subheading-font": resolveFontFamily(
+          typography.subheading_font_family,
+          "sans-serif",
+        ),
+        "--typo-subheading-size": typography.subheading_font_size,
+        "--typo-subheading-weight": typography.subheading_font_weight,
+        "--typo-subheading-line-height": typography.subheading_line_height,
+        "--typo-subheading-letter-spacing":
+          typography.subheading_letter_spacing,
+        "--typo-subheading-color": typography.subheading_color,
+        "--typo-paragraph-font": resolveFontFamily(
+          typography.paragraph_font_family,
+          "sans-serif",
+        ),
+        "--typo-paragraph-size": typography.paragraph_font_size,
+        "--typo-paragraph-weight": typography.paragraph_font_weight,
+        "--typo-paragraph-line-height": typography.paragraph_line_height,
+        "--typo-paragraph-letter-spacing": typography.paragraph_letter_spacing,
+        "--typo-paragraph-color": typography.paragraph_color,
+      } as React.CSSProperties)
+    : undefined;
+
   return (
-    <html lang="en" className={`${GeistSans.variable} ${ramaslab.variable} ${weissenhof.variable}`}>
+    <html
+      lang="en"
+      className={`${GeistSans.variable} ${ramaslab.variable} ${weissenhof.variable}`}
+      data-typography={typography ? "active" : undefined}
+      style={typographyStyle}
+    >
       <head>
+        {googleFontsUrl && <link rel="stylesheet" href={googleFontsUrl} />}
         {/* Google One Tap Login */}
         <script
           src="https://accounts.google.com/gsi/client"

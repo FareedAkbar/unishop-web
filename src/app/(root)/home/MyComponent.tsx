@@ -68,7 +68,7 @@ const HomePage: React.FC = () => {
       </div>
       <div className="container mx-auto">
         <div className="flex flex-col items-center px-4 py-5 md:px-10">
-          <div className="flex text-center text-2xl md:text-3xl lg:items-center lg:text-5xl">
+          <div className="no-custom-typography flex text-center text-2xl md:text-3xl lg:items-center lg:text-5xl">
             <FlipWords words={flipWords} className="font-bold text-red-500" />
             <span className="mt-0.5 block text-xl md:text-2xl lg:text-4xl">
               at UniShop!
