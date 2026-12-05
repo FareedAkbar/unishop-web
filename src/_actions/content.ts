@@ -80,6 +80,7 @@ export async function getStaticPages(): Promise<StaticPage[]> {
 
 export async function getTypography(): Promise<TypographySettings | null> {
   const response = await fetchContent<TypographyResponse>("/typography");
+  console.log("typooo", response);
 
   if (!response?.status || !response.data) {
     return null;

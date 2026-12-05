@@ -112,35 +112,50 @@ export default async function RootLayout({
 
   const typographyStyle = typography
     ? ({
-        "--typo-heading-font": resolveFontFamily(
-          typography.heading_font_family,
-          "var(--font-ramaslab), serif",
-        ),
-        "--typo-heading-size": typography.heading_font_size,
-        "--typo-heading-weight": typography.heading_font_weight,
-        "--typo-heading-line-height": typography.heading_line_height,
-        "--typo-heading-letter-spacing": typography.heading_letter_spacing,
-        "--typo-heading-color": typography.heading_color,
-        "--typo-subheading-font": resolveFontFamily(
-          typography.subheading_font_family,
-          "sans-serif",
-        ),
-        "--typo-subheading-size": typography.subheading_font_size,
-        "--typo-subheading-weight": typography.subheading_font_weight,
-        "--typo-subheading-line-height": typography.subheading_line_height,
-        "--typo-subheading-letter-spacing":
-          typography.subheading_letter_spacing,
-        "--typo-subheading-color": typography.subheading_color,
-        "--typo-paragraph-font": resolveFontFamily(
-          typography.paragraph_font_family,
-          "sans-serif",
-        ),
-        "--typo-paragraph-size": typography.paragraph_font_size,
-        "--typo-paragraph-weight": typography.paragraph_font_weight,
-        "--typo-paragraph-line-height": typography.paragraph_line_height,
-        "--typo-paragraph-letter-spacing": typography.paragraph_letter_spacing,
-        "--typo-paragraph-color": typography.paragraph_color,
-      } as React.CSSProperties)
+      "--typo-heading-font": resolveFontFamily(
+        typography.heading_font_family,
+        "var(--font-ramaslab), serif",
+      ),
+      "--typo-heading-size": typography.heading_font_size,
+      "--typo-heading-weight": typography.heading_font_weight,
+      "--typo-heading-line-height": typography.heading_line_height,
+      "--typo-heading-letter-spacing": typography.heading_letter_spacing,
+      ...(typography.light_heading_color
+        ? { "--typo-heading-color": typography.light_heading_color }
+        : {}),
+      ...(typography.dark_heading_color
+        ? { "--typo-heading-color-dark": typography.dark_heading_color }
+        : {}),
+      "--typo-subheading-font": resolveFontFamily(
+        typography.subheading_font_family,
+        "sans-serif",
+      ),
+      "--typo-subheading-size": typography.subheading_font_size,
+      "--typo-subheading-weight": typography.subheading_font_weight,
+      "--typo-subheading-line-height": typography.subheading_line_height,
+      "--typo-subheading-letter-spacing":
+        typography.subheading_letter_spacing,
+      ...(typography.light_subheading_color
+        ? { "--typo-subheading-color": typography.light_subheading_color }
+        : {}),
+      ...(typography.dark_subheading_color
+        ? { "--typo-subheading-color-dark": typography.dark_subheading_color }
+        : {}),
+      "--typo-paragraph-font": resolveFontFamily(
+        typography.paragraph_font_family,
+        "sans-serif",
+      ),
+      "--typo-paragraph-size": typography.paragraph_font_size,
+      "--typo-paragraph-weight": typography.paragraph_font_weight,
+      "--typo-paragraph-line-height": typography.paragraph_line_height,
+      "--typo-paragraph-letter-spacing": typography.paragraph_letter_spacing,
+      ...(typography.light_paragraph_color
+        ? { "--typo-paragraph-color": typography.light_paragraph_color }
+        : {}),
+      ...(typography.dark_paragraph_color
+        ? { "--typo-paragraph-color-dark": typography.dark_paragraph_color }
+        : {}),
+    } as React.CSSProperties)
     : undefined;
 
   return (
@@ -160,7 +175,7 @@ export default async function RootLayout({
         ></script>
 
         {/* GTM Inline Script */}
-       
+
       </head>
       <body suppressHydrationWarning>
         <ThemeInitializer />

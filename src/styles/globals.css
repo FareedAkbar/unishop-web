@@ -219,49 +219,6 @@ input[type="radio"]:focus {
     font-family: var(--font-ramaslab), serif;
     letter-spacing: 0.05em;
   }
-
-  /* Dynamic Typography from API (excluded from <header> and .no-custom-typography) */
-  html[data-typography="active"] body {
-    font-family: var(--typo-paragraph-font);
-  }
-
-  html[data-typography="active"] header,
-  html[data-typography="active"] header *,
-  html[data-typography="active"] .no-custom-typography,
-  html[data-typography="active"] .no-custom-typography * {
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  }
-
-  html[data-typography="active"] h2:not(header *):not(.no-custom-typography):not(.no-custom-typography *),
-  html[data-typography="active"] h1:not(header *):not(.no-custom-typography):not(.no-custom-typography *) {
-    font-family: var(--typo-heading-font);
-    font-size: var(--typo-heading-size);
-    font-weight: var(--typo-heading-weight);
-    line-height: var(--typo-heading-line-height);
-    letter-spacing: var(--typo-heading-letter-spacing);
-    color: var(--typo-heading-color);
-  }
-
-  html[data-typography="active"] h3:not(header *):not(.no-custom-typography):not(.no-custom-typography *),
-  html[data-typography="active"] h4:not(header *):not(.no-custom-typography):not(.no-custom-typography *),
-  html[data-typography="active"] h5:not(header *):not(.no-custom-typography):not(.no-custom-typography *),
-  html[data-typography="active"] h6:not(header *):not(.no-custom-typography):not(.no-custom-typography *) {
-    font-family: var(--typo-subheading-font);
-    font-size: var(--typo-subheading-size);
-    font-weight: var(--typo-subheading-weight);
-    line-height: var(--typo-subheading-line-height);
-    letter-spacing: var(--typo-subheading-letter-spacing);
-    color: var(--typo-subheading-color);
-  }
-
-  html[data-typography="active"] p:not(header *):not(.no-custom-typography):not(.no-custom-typography *) {
-    font-family: var(--typo-paragraph-font);
-    font-size: var(--typo-paragraph-size);
-    font-weight: var(--typo-paragraph-weight);
-    line-height: var(--typo-paragraph-line-height);
-    letter-spacing: var(--typo-paragraph-letter-spacing);
-    color: var(--typo-paragraph-color);
-  }
 }
 
 @keyframes bubble {
@@ -353,4 +310,63 @@ textarea:-webkit-autofill {
 
 .animate-pulse-subtle {
   animation: pulse-subtle 2.5s ease-in-out infinite;
+}
+
+/* Dynamic Typography from API (unlayered so it overrides Tailwind utilities; excluded from <header> and .no-custom-typography) */
+html[data-typography="active"] body {
+  font-family: var(--typo-paragraph-font);
+}
+
+html[data-typography="active"] header,
+html[data-typography="active"] header *,
+html[data-typography="active"] .no-custom-typography,
+html[data-typography="active"] .no-custom-typography * {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+html[data-typography="active"] h1:not(header *):not(.no-custom-typography):not(.no-custom-typography *),
+html[data-typography="active"] h2:not(header *):not(.no-custom-typography):not(.no-custom-typography *) {
+  font-family: var(--typo-heading-font);
+  font-size: var(--typo-heading-size);
+  font-weight: var(--typo-heading-weight);
+  line-height: var(--typo-heading-line-height);
+  letter-spacing: var(--typo-heading-letter-spacing);
+  color: var(--typo-heading-color, revert-layer);
+}
+
+html[data-typography="active"] h3:not(header *):not(.no-custom-typography):not(.no-custom-typography *),
+html[data-typography="active"] h4:not(header *):not(.no-custom-typography):not(.no-custom-typography *),
+html[data-typography="active"] h5:not(header *):not(.no-custom-typography):not(.no-custom-typography *),
+html[data-typography="active"] h6:not(header *):not(.no-custom-typography):not(.no-custom-typography *) {
+  font-family: var(--typo-subheading-font);
+  font-size: var(--typo-subheading-size);
+  font-weight: var(--typo-subheading-weight);
+  line-height: var(--typo-subheading-line-height);
+  letter-spacing: var(--typo-subheading-letter-spacing);
+  color: var(--typo-subheading-color, revert-layer);
+}
+
+html[data-typography="active"] p:not(header *):not(.no-custom-typography):not(.no-custom-typography *) {
+  font-family: var(--typo-paragraph-font);
+  font-size: var(--typo-paragraph-size);
+  font-weight: var(--typo-paragraph-weight);
+  line-height: var(--typo-paragraph-line-height);
+  letter-spacing: var(--typo-paragraph-letter-spacing);
+  color: var(--typo-paragraph-color, revert-layer);
+}
+
+html[data-typography="active"].dark h1:not(header *):not(.no-custom-typography):not(.no-custom-typography *),
+html[data-typography="active"].dark h2:not(header *):not(.no-custom-typography):not(.no-custom-typography *) {
+  color: var(--typo-heading-color-dark, revert-layer);
+}
+
+html[data-typography="active"].dark h3:not(header *):not(.no-custom-typography):not(.no-custom-typography *),
+html[data-typography="active"].dark h4:not(header *):not(.no-custom-typography):not(.no-custom-typography *),
+html[data-typography="active"].dark h5:not(header *):not(.no-custom-typography):not(.no-custom-typography *),
+html[data-typography="active"].dark h6:not(header *):not(.no-custom-typography):not(.no-custom-typography *) {
+  color: var(--typo-subheading-color-dark, revert-layer);
+}
+
+html[data-typography="active"].dark p:not(header *):not(.no-custom-typography):not(.no-custom-typography *) {
+  color: var(--typo-paragraph-color-dark, revert-layer);
 }
