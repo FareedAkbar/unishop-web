@@ -121,3 +121,37 @@ export interface ContentApiResponse<T> {
   status: boolean;
   data: T;
 }
+
+export interface TypographySettings {
+  unishop_typography_id: number;
+  heading_font_family: string;
+  heading_font_size: string;
+  heading_font_weight: string;
+  heading_line_height: string;
+  heading_letter_spacing: string;
+  light_heading_color: string | null;
+  dark_heading_color: string | null;
+  subheading_font_family: string;
+  subheading_font_size: string;
+  subheading_font_weight: string;
+  subheading_line_height: string;
+  subheading_letter_spacing: string;
+  light_subheading_color: string | null;
+  dark_subheading_color: string | null;
+  paragraph_font_family: string;
+  paragraph_font_size: string;
+  paragraph_font_weight: string;
+  paragraph_line_height: string;
+  paragraph_letter_spacing: string;
+  light_paragraph_color: string | null;
+  dark_paragraph_color: string | null;
+  is_active: number;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface TypographyResponse {
+  status: boolean;
+  message?: string;
+  data?: TypographySettings | null;
+}
