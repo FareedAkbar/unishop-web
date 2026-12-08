@@ -465,12 +465,17 @@ const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
     if (!responsePayload.status) return false;
 
     const rawCategories = responsePayload.data;
-    const isCategoryActive = (catId: number): boolean => {
+    const isCategoryActive = (
+      catId: number,
+      visited: Set<number> = new Set(),
+    ): boolean => {
+      if (visited.has(catId)) return false;
+      visited.add(catId);
       const cat = rawCategories.find((c) => c.id === catId);
       if (!cat) return false;
       if (cat.web_visibility !== 1) return false;
       if (cat.parent === 0) return true;
-      return isCategoryActive(cat.parent);
+      return isCategoryActive(cat.parent, visited);
     };
 
     const filtered = rawCategories.filter((cat) => isCategoryActive(cat.id));

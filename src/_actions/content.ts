@@ -4,11 +4,12 @@ import type {
   FooterRecord,
   HomeContent,
   StaticPage,
+  TypographyResponse,
+  TypographySettings,
 } from "~/types/content";
 import { asArray } from "~/utils/content";
 
 const CONTENT_BASE =
-  process.env.NEXT_PUBLIC_CONTENT_BASE_URL ??
   `${process.env.NEXT_PUBLIC_PASSKEY_BOOKNET ?? ""}api/unishop_content`;
 
 const requestOptions: RequestInit = {
@@ -75,4 +76,18 @@ export async function getStaticPages(): Promise<StaticPage[]> {
   if (!response) return [];
 
   return asArray<StaticPage>(response);
+}
+
+export async function getTypography(): Promise<TypographySettings | null> {
+  const response = await fetchContent<TypographyResponse>("/typography");
+
+  if (!response?.status || !response.data) {
+    return null;
+  }
+
+  if (Number(response.data.is_active) !== 1) {
+    return null;
+  }
+
+  return response.data;
 }
