@@ -85,9 +85,11 @@ const CartItem: React.FC<CartItemProps> = ({
           </>
         )}
         <div className="flex-1">
-          <h3 className="text-sm font-semibold capitalize">
-            {title.split("¥").join(" ")}
-          </h3>
+          <p className="text-sm font-semibold capitalize">
+            <small>
+              {title.split("¥").join(" ")}
+            </small>
+          </p>
           {item?.selectedValues && (
             <div>
               <span className="text-xs font-semibold">Selected Variations</span>
