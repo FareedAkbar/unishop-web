@@ -40,6 +40,51 @@ import StockStatusTag from "~/components/ui-components/StockStatusTag";
 import Button from "~/components/ui-components/Button";
 import { AiFillHeart, AiOutlineHeart } from "react-icons/ai";
 
+const hasHtmlTags = (value: string) => /<\/?[a-z][\s\S]*>/i.test(value);
+
+const sanitizeDetailHtml = (html: string): string => {
+  if (typeof window === "undefined") {
+    return html
+      .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, "")
+      .replace(/<iframe[\s\S]*?>[\s\S]*?<\/iframe>/gi, "")
+      .replace(/\son\w+\s*=\s*(['"]).*?\1/gi, "");
+  }
+
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  const blockedTags = ["script", "iframe", "object", "embed", "style", "link", "meta"];
+  blockedTags.forEach((tag) => {
+    doc.querySelectorAll(tag).forEach((el) => el.remove());
+  });
+
+  doc.body.querySelectorAll("*").forEach((el) => {
+    Array.from(el.attributes).forEach((attr) => {
+      const name = attr.name.toLowerCase();
+      const val = attr.value.trim().toLowerCase();
+      if (
+        name.startsWith("on") ||
+        ((name === "href" || name === "src") && val.startsWith("javascript:"))
+      ) {
+        el.removeAttribute(attr.name);
+      }
+    });
+  });
+
+  return doc.body.innerHTML;
+};
+
+const renderItemDetail = (detail: string) => {
+  if (hasHtmlTags(detail)) {
+    return (
+      <div
+        className="space-y-2 [&_em]:italic [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:mb-2 [&_p]:text-sm [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:pl-5"
+        dangerouslySetInnerHTML={{ __html: sanitizeDetailHtml(detail) }}
+      />
+    );
+  }
+
+  return <div className="whitespace-pre-line">{detail}</div>;
+};
+
 function ImageMagnifier({
   src,
   width,
@@ -157,6 +202,8 @@ const MyComponent = () => {
   const [currentImage, setCurrentImage] = useState<string>(
     itemDetail?.object_path ?? (itemDetail?.media?.[0]?.object_path ?? ""),
   );
+  console.log("details", itemDetail);
+
   const [wishListLoader, setWishListLoader] = useState<boolean>(false);
   const [compareProducts, setCompareProducts] = useState<DataCart[]>([]);
   const [isLoaded, setIsLoaded] = useState(false);
@@ -1469,15 +1516,15 @@ const MyComponent = () => {
                   value: "Details",
                   content: (
                     <div className="rounded-lg border bg-white p-6 shadow-md dark:bg-slate-800">
-                      <h3 className="mb-4 text-2xl font-bold text-red-600">
+                      <h2 className="mb-4 ">
                         Details
-                      </h3>
+                      </h2>
 
                       <ScrollArea className="h-72 overflow-y-auto">
                         <div className="text-sm text-gray-600 dark:text-gray-400">
                           {itemDetail?.detail ? (
                             <div>
-                              <div>{itemDetail.detail}</div>
+                              {renderItemDetail(itemDetail.detail)}
 
                               {/* {itemDetail?.additional_notes && (
                    <div>
@@ -1514,9 +1561,9 @@ const MyComponent = () => {
                   value: "reviews",
                   content: (
                     <div className="rounded-lg border bg-white p-6 shadow-md dark:bg-slate-800">
-                      <h3 className="mb-4 text-2xl font-bold text-red-600">
+                      <h2 className="mb-4 ">
                         Reviews
-                      </h3>
+                      </h2>
 
                       <ScrollArea className="h-72 overflow-y-auto">
                         {!getReviewsLoader &&
@@ -1585,13 +1632,13 @@ const MyComponent = () => {
         ) : itemDetail?.detail && itemDetail?.detail.trim().length > 0 ? (
           <div className="flex h-[500px] w-full flex-col items-center justify-center">
             <div className="w-full rounded-lg border border-gray-500/50 bg-white p-6 shadow-md dark:bg-slate-800">
-              <h3 className="mb-4 text-2xl font-bold text-red-600">Details</h3>
+              <h2 className="mb-4 ">Details</h2>
 
               <ScrollArea className="h-72 overflow-y-auto">
                 <div className="text-sm text-gray-600 dark:text-gray-400">
                   {itemDetail?.detail ? (
                     <div>
-                      <div>{itemDetail.detail}</div>
+                      {renderItemDetail(itemDetail.detail)}
                     </div>
                   ) : (
                     <div className="flex flex-col items-center justify-center">
@@ -1612,7 +1659,7 @@ const MyComponent = () => {
         ) : reviews && reviews?.length > 0 ? (
           <div className="flex h-[500px] w-full flex-col items-center justify-center">
             <div className="w-full rounded-lg border border-gray-500/50 bg-white p-6 shadow-md dark:bg-slate-800">
-              <h3 className="mb-4 text-2xl font-bold text-red-600">Reviews</h3>
+              <h2 className="mb-4 ">Reviews</h2>
 
               <ScrollArea className="h-72 overflow-y-auto">
                 {!getReviewsLoader &&
