@@ -180,9 +180,9 @@ export default function SignupFormDemo() {
         {/* PERSONAL INFORMATION SECTION */}
         <div className="space-y-3">
           <div className="border-b border-gray-200 dark:border-slate-700 pb-3">
-            <h3 className="text-lg font-semibold text-neutral-800 dark:text-neutral-200 text-center md:text-left">
+            <h2 className="text-lg font-semibold text-neutral-800 dark:text-neutral-200 text-center md:text-left">
               Personal Information
-            </h3>
+            </h2>
           </div>
           <div className="sm:grid-cols-2 gap-2 grid grid-cols-1">
 
@@ -309,9 +309,9 @@ export default function SignupFormDemo() {
         {/* SIGN-IN INFORMATION SECTION */}
         <div className="space-y-6">
           <div className="border-b border-gray-200 dark:border-slate-700 pb-3">
-            <h3 className="text-lg font-semibold text-neutral-800 dark:text-neutral-200 text-center md:text-left">
+            <h2 className="text-lg font-semibold text-neutral-800 dark:text-neutral-200 text-center md:text-left">
               Sign-in Information
-            </h3>
+            </h2>
           </div>
 
           <LabelInputContainer>
