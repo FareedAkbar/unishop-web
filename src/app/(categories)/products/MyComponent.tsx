@@ -592,9 +592,9 @@ const MyComponent = () => {
                   </span>
                 </div> */}
 
-                <h1 className="w-full text-sm tracking-wider">
+                <p className="w-full text-sm tracking-wider">
                   Showing {displayData?.length} of {data.length} Items
-                </h1>
+                </p>
               </div>
             </div>
 

@@ -157,6 +157,8 @@ const MyComponent = () => {
   const [currentImage, setCurrentImage] = useState<string>(
     itemDetail?.object_path ?? (itemDetail?.media?.[0]?.object_path ?? ""),
   );
+  console.log("details", itemDetail);
+
   const [wishListLoader, setWishListLoader] = useState<boolean>(false);
   const [compareProducts, setCompareProducts] = useState<DataCart[]>([]);
   const [isLoaded, setIsLoaded] = useState(false);
@@ -1469,9 +1471,9 @@ const MyComponent = () => {
                   value: "Details",
                   content: (
                     <div className="rounded-lg border bg-white p-6 shadow-md dark:bg-slate-800">
-                      <h3 className="mb-4 text-2xl font-bold text-red-600">
+                      <h2 className="mb-4 ">
                         Details
-                      </h3>
+                      </h2>
 
                       <ScrollArea className="h-72 overflow-y-auto">
                         <div className="text-sm text-gray-600 dark:text-gray-400">
@@ -1514,9 +1516,9 @@ const MyComponent = () => {
                   value: "reviews",
                   content: (
                     <div className="rounded-lg border bg-white p-6 shadow-md dark:bg-slate-800">
-                      <h3 className="mb-4 text-2xl font-bold text-red-600">
+                      <h2 className="mb-4 ">
                         Reviews
-                      </h3>
+                      </h2>
 
                       <ScrollArea className="h-72 overflow-y-auto">
                         {!getReviewsLoader &&
@@ -1585,7 +1587,7 @@ const MyComponent = () => {
         ) : itemDetail?.detail && itemDetail?.detail.trim().length > 0 ? (
           <div className="flex h-[500px] w-full flex-col items-center justify-center">
             <div className="w-full rounded-lg border border-gray-500/50 bg-white p-6 shadow-md dark:bg-slate-800">
-              <h3 className="mb-4 text-2xl font-bold text-red-600">Details</h3>
+              <h2 className="mb-4 ">Details</h2>
 
               <ScrollArea className="h-72 overflow-y-auto">
                 <div className="text-sm text-gray-600 dark:text-gray-400">
@@ -1612,7 +1614,7 @@ const MyComponent = () => {
         ) : reviews && reviews?.length > 0 ? (
           <div className="flex h-[500px] w-full flex-col items-center justify-center">
             <div className="w-full rounded-lg border border-gray-500/50 bg-white p-6 shadow-md dark:bg-slate-800">
-              <h3 className="mb-4 text-2xl font-bold text-red-600">Reviews</h3>
+              <h2 className="mb-4 ">Reviews</h2>
 
               <ScrollArea className="h-72 overflow-y-auto">
                 {!getReviewsLoader &&
