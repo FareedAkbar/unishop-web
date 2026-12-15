@@ -179,15 +179,21 @@ const CartItem: React.FC<CartItemProps> = ({
         : ""} */}
       {(quantity <= 0 || quantity == null || quantity < itemQuantity) && (
         <p className="mb-2 rounded bg-yellow-200 p-3 text-sm dark:bg-yellow-700">
-          {/* <MdWarning size={23} /> */}
-          {/* {`Although we can't fulfill your request for quantity, we'll back-order the remaining ${itemQuantity}.`} */}
-          {`This item is currently on backorder. It may take longer than usual to be ready for shipping/collection.`}
+          <small>
+
+            {/* <MdWarning size={23} /> */}
+            {/* {`Although we can't fulfill your request for quantity, we'll back-order the remaining ${itemQuantity}.`} */}
+            {`This item is currently on backorder. It may take longer than usual to be ready for shipping/collection.`}
+          </small>
         </p>
       )}
       {voucherCode && voucherAmount && voucherAmount > 0 ? (
         <div className="mb-2 flex items-center justify-between rounded-lg bg-green-600 px-3 py-2 text-xs font-bold text-white shadow-sm dark:bg-green-700 animate-in fade-in slide-in-from-top-1 duration-200">
-          <span>Voucher: {voucherCode}</span>
-          <span>Applied: ${voucherAmount.toFixed(2)}-</span>
+          <small>
+
+            <span>Voucher: {voucherCode}</span>
+            <span>Applied: ${voucherAmount.toFixed(2)}-</span>
+          </small>
         </div>
       ) : null}
     </div>
