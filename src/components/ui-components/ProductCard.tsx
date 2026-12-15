@@ -235,12 +235,12 @@ const ProductCard = ({
       ) : (
         ""
       )}
-      <span
-        className="mb-1 mt-2 font-serif font-semibold capitalize sm:mt-4 tracking-wider"
+      <p
+        className="mb-1 mt-2  font-semibold capitalize sm:mt-4 tracking-wider"
         title={product?.item_name}
       >
         {product?.item_name.split("¥")[0]}
-      </span>
+      </p>
       {product?.SKU ? (
         <span className="truncate text-xs">
           {product?.book_id && product?.food_id == null ? "ISBN: " : "SKU: "}{" "}
