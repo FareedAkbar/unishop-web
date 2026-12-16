@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { RxCrossCircled } from "react-icons/rx";
 import { HiArrowNarrowLeft } from "react-icons/hi";
+import { AiOutlineEye } from "react-icons/ai";
 import type DataCart from "~/types/book";
 import StockStatusTag from "~/components/ui-components/StockStatusTag";
 import Button from "~/components/ui-components/Button";
@@ -18,9 +19,64 @@ const Player = dynamic(
   { ssr: false },
 );
 
+const hasHtmlTags = (value: string) => /<\/?[a-z][\s\S]*>/i.test(value);
+
+const sanitizeDetailHtml = (html: string): string => {
+  if (typeof window === "undefined") {
+    return html
+      .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, "")
+      .replace(/<iframe[\s\S]*?>[\s\S]*?<\/iframe>/gi, "")
+      .replace(/\son\w+\s*=\s*(['"]).*?\1/gi, "");
+  }
+
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  const blockedTags = ["script", "iframe", "object", "embed", "style", "link", "meta"];
+  blockedTags.forEach((tag) => {
+    doc.querySelectorAll(tag).forEach((el) => el.remove());
+  });
+
+  doc.body.querySelectorAll("*").forEach((el) => {
+    Array.from(el.attributes).forEach((attr) => {
+      const name = attr.name.toLowerCase();
+      const val = attr.value.trim().toLowerCase();
+      if (
+        name.startsWith("on") ||
+        ((name === "href" || name === "src") && val.startsWith("javascript:"))
+      ) {
+        el.removeAttribute(attr.name);
+      }
+    });
+  });
+
+  return doc.body.innerHTML;
+};
+
+const getPlainTextPreview = (value: string): string => {
+  if (typeof window !== "undefined" && hasHtmlTags(value)) {
+    const doc = new DOMParser().parseFromString(value, "text/html");
+    return (doc.body.textContent ?? "").replace(/\s+/g, " ").trim();
+  }
+  return value.replace(/<\/?[^>]+(>|$)/g, " ").replace(/\s+/g, " ").trim();
+};
+
+const renderItemDetail = (detail: string) => {
+  if (hasHtmlTags(detail)) {
+    return (
+      <div
+        className="space-y-2 [&_em]:italic [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:mb-2 [&_p]:text-sm [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:pl-5"
+        dangerouslySetInnerHTML={{ __html: sanitizeDetailHtml(detail) }}
+      />
+    );
+  }
+
+  return <div className="whitespace-pre-line">{detail}</div>;
+};
+
 const CompareProductsPage = () => {
   const [isLoaded, setIsLoaded] = useState(false);
   const [compareProducts, setCompareProducts] = useState<DataCart[]>([]);
+  const [selectedDetailProduct, setSelectedDetailProduct] =
+    useState<DataCart | null>(null);
   const router = useRouter();
   const { setProductForDetail, cartItems, addCartItems, removeCartItems } = useAuthContext();
   const { toast } = useToast();
@@ -36,6 +92,17 @@ const CompareProductsPage = () => {
     }
     setIsLoaded(true);
   }, []);
+
+  useEffect(() => {
+    if (!selectedDetailProduct) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSelectedDetailProduct(null);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedDetailProduct]);
 
   const isItemInCart = (itemId: number) => {
     const newItems: DataCart[] =
@@ -267,11 +334,26 @@ const CompareProductsPage = () => {
                       )}
 
                       {attr.key === "description" && (
-                        <div className="max-h-24 overflow-y-auto pr-1 text-xs leading-relaxed text-gray-500 dark:text-gray-400">
-                          {prod.description
-                            ? prod.description.replace(/<\/?[^>]+(>|$)/g, "")
-                            : "No description available."}
-                        </div>
+                        prod.detail && prod.detail.trim().length > 0 ? (
+                          <div className="flex w-full max-w-[180px] sm:max-w-[240px] md:max-w-[280px] items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
+                            <span className="min-w-0 flex-1 truncate">
+                              {getPlainTextPreview(prod.detail)}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => setSelectedDetailProduct(prod)}
+                              aria-label={`View full description for ${productTitle}`}
+                              title="View full description"
+                              className="flex-shrink-0 rounded p-1 text-gray-600 transition-colors hover:bg-gray-100 hover:text-red-500 dark:text-gray-300 dark:hover:bg-slate-800 dark:hover:text-red-400"
+                            >
+                              <AiOutlineEye className="h-4 w-4" />
+                            </button>
+                          </div>
+                        ) : (
+                          <span className="text-xs text-gray-500 dark:text-gray-400">
+                            No description available.
+                          </span>
+                        )
                       )}
 
                       {attr.key === "actions" && (
@@ -326,6 +408,45 @@ const CompareProductsPage = () => {
           </tbody>
         </table>
       </div>
+
+      {selectedDetailProduct && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
+          onClick={() => setSelectedDetailProduct(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="compare-detail-modal-title"
+        >
+          <div
+            className="flex max-h-[85vh] w-full max-w-lg flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900 sm:max-w-xl md:max-w-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-3 border-b border-gray-200 px-4 py-3 dark:border-slate-700 sm:px-6 sm:py-4">
+              <h2
+                id="compare-detail-modal-title"
+                className="text-base font-bold text-gray-900 dark:text-white sm:text-lg"
+              >
+                {selectedDetailProduct.book_title ??
+                  selectedDetailProduct.item_name ??
+                  "Product Details"}
+              </h2>
+              <button
+                type="button"
+                onClick={() => setSelectedDetailProduct(null)}
+                aria-label="Close description modal"
+                className="flex-shrink-0 rounded-full p-1 text-gray-500 transition-colors hover:bg-gray-100 hover:text-red-500 dark:text-gray-400 dark:hover:bg-slate-800 dark:hover:text-red-400"
+              >
+                <RxCrossCircled className="text-2xl" />
+              </button>
+            </div>
+            <div className="overflow-y-auto px-4 py-4 text-sm leading-relaxed text-gray-700 dark:text-gray-300 sm:px-6 sm:py-5">
+              {selectedDetailProduct.detail
+                ? renderItemDetail(selectedDetailProduct.detail)
+                : "No description available."}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
