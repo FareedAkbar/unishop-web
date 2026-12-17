@@ -441,7 +441,7 @@ export default function CheckoutForm({
   }, [errors]);
 
   return (
-    <div className="mx-auto w-full rounded-lg border border-gray-500 bg-white p-4 shadow-input dark:bg-slate-800 md:rounded-2xl md:p-8">
+    <div className="mx-auto w-full rounded-lg border dark:border-gray-500 shadow-lg bg-gray-50 p-4 dark:bg-slate-800 md:rounded-2xl md:p-8">
       <h2 className="text-xl font-bold text-neutral-800 dark:text-neutral-200">
         {title}
       </h2>
@@ -489,7 +489,7 @@ export default function CheckoutForm({
           </div>
         )}
         {!showFormFields && billing_address?.[0] && (
-          <ScrollArea className="mb-2 mt-2 h-[20rem] flex-1 rounded-lg border border-gray-500 p-4 dark:bg-slate-800">
+          <ScrollArea className="mb-2 mt-2 h-[19rem] flex-1 rounded-xl border dark:border-gray-500  p-4 dark:bg-slate-800">
             {billing_address?.map((item, index) => (
               <React.Fragment key={index}>
                 <div className="m-2 rounded-lg border border-gray-400 dark:border-gray-600 bg-white p-2 shadow-input dark:bg-slate-900 md:rounded-2xl cursor-pointer" onClick={() => onChange(index)}>

@@ -78,7 +78,7 @@ export default function SignupFormDemo({
 
   return (
     <div className="flex items-center justify-center bg-transparent pt-20 lg:h-screen lg:pt-0">
-      <div className="z-30 mx-auto w-full max-w-md rounded-xl border bg-white p-4 shadow-input dark:bg-slate-800 md:rounded-2xl md:p-8">
+      <div className="z-30 mx-auto w-full max-w-md rounded-xl border border-gray-200 dark:border-slate-800 bg-white p-4 shadow-input dark:bg-slate-900 md:rounded-2xl md:p-8">
         {/* {loader && <Spinner />} */}
         <h2 className="text-xl font-bold text-neutral-800 dark:text-neutral-200">
           Pulse Perks Login

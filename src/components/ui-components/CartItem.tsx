@@ -49,8 +49,8 @@ const CartItem: React.FC<CartItemProps> = ({
 
 
   return (
-    <div className="border-b border-gray-700 pr-3 dark:border-b dark:border-gray-400">
-      <div className="flex flex-row items-start space-x-4 bg-white py-2 dark:bg-slate-800">
+    <div className="border-b border-gray-700  dark:border-b dark:border-gray-400">
+      <div className="flex flex-row items-start space-x-4 bg-white p-3 dark:bg-slate-800">
         {(item?.selected_variation?.media?.length &&
           item?.selected_variation?.media[0]?.object_path) ||
           imageSrc ? (

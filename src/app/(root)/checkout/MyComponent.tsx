@@ -187,9 +187,9 @@ const MyComponent = () => {
     <div>
       <main className="flex flex-col items-center justify-start dark:bg-slate-900">
         <div className="grid w-full grid-cols-1 gap-2 p-4 lg:grid-cols-2 lg:gap-12 ">
-          <div className="rounded-lg border md:rounded-2xl md:p-8 border-gray-500 p-4 dark:bg-slate-800 lg:order-2 lg:h-full">
-            <h3 className="pb-5 text-lg font-bold">Cart Items</h3>
-            <ScrollArea className="h-full flex-1 lg:h-[19rem] custom-scrollbar">
+          <div className="rounded-lg border md:rounded-2xl md:p-8 dark:border-gray-500 shadow-lg bg-gray-50 p-4 dark:bg-slate-800 lg:order-2 lg:h-full">
+            <h2 className="pb-5 text-lg font-bold">Cart Items</h2>
+            <ScrollArea className="h-full flex-1 lg:h-[25rem] custom-scrollbar">
               {items?.[0] ? (
                 items.map((item: DataCart, index) => (
                   <CartItem
