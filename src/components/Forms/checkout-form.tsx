@@ -441,7 +441,7 @@ export default function CheckoutForm({
   }, [errors]);
 
   return (
-    <div className="mx-auto w-full rounded-lg border dark:border-gray-500 shadow-lg bg-gray-50 p-4 dark:bg-slate-800 md:rounded-2xl md:p-8">
+    <div className="mx-auto w-full rounded-lg border dark:border-gray-500 shadow-lg bg-gray-50 p-4 dark:bg-slate-900 md:rounded-2xl md:p-8">
       <h2 className="text-xl font-bold text-neutral-800 dark:text-neutral-200">
         {title}
       </h2>
