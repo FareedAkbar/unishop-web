@@ -208,49 +208,49 @@ const ForgotPasswordComponent = () => {
         {(view === "email" ||
           (view === "verify-otp" && customerId === null) ||
           (view === "new-password" && (!token || !email))) && (
-          <div className="flex items-center justify-center bg-transparent pt-20 lg:h-screen lg:pt-0">
-            <div className="z-30 mx-auto w-full max-w-md rounded-xl border bg-white p-4 shadow-input dark:bg-slate-800 md:rounded-2xl md:p-8">
-              <h2 className="text-xl font-bold text-neutral-800 dark:text-neutral-200">
-                Reset Password
-              </h2>
-              <p className="mt-2 max-w-sm text-sm text-neutral-600 dark:text-neutral-300">
-                Enter your registered email address to receive an OTP verification code.
-              </p>
+            <div className="flex items-center justify-center bg-transparent pt-20 lg:h-screen lg:pt-0">
+              <div className="z-30 mx-auto w-full max-w-md rounded-xl border border-gray-200 dark:border-slate-800 bg-white p-4 shadow-input dark:bg-slate-900 md:rounded-2xl md:p-8">
+                <h2 className="text-xl font-bold text-neutral-800 dark:text-neutral-200">
+                  Reset Password
+                </h2>
+                <p className="mt-2 max-w-sm text-sm text-neutral-600 dark:text-neutral-300">
+                  Enter your registered email address to receive an OTP verification code.
+                </p>
 
-              <form className="mb-2 mt-8" onSubmit={handleEmailSubmit(onEmailSubmit)}>
-                <div className="flex flex-col space-y-2 mb-4 w-full">
-                  <Label required htmlFor="email">
-                    Email Address
-                  </Label>
-                  <Input
-                    id="email"
-                    placeholder="projectmayhem@fc.com"
-                    type="email"
-                    autoComplete="email"
-                    {...registerEmail("email")}
-                  />
-                  {emailErrors.email && (
-                    <p className="text-sm text-red-500">{emailErrors.email.message}</p>
-                  )}
-                </div>
-
-                <div className="mx-auto flex max-w-sm flex-col justify-center pt-2">
-                  <Button
-                    title="Send OTP"
-                    type="submit"
-                    width="w-full"
-                    loading={loader}
-                  />
-                  <div className="mt-4 flex justify-center text-sm">
-                    <Link href="/login" className="text-red-500 hover:underline">
-                      Back to Login
-                    </Link>
+                <form className="mb-2 mt-8" onSubmit={handleEmailSubmit(onEmailSubmit)}>
+                  <div className="flex flex-col space-y-2 mb-4 w-full">
+                    <Label required htmlFor="email">
+                      Email Address
+                    </Label>
+                    <Input
+                      id="email"
+                      placeholder="projectmayhem@fc.com"
+                      type="email"
+                      autoComplete="email"
+                      {...registerEmail("email")}
+                    />
+                    {emailErrors.email && (
+                      <p className="text-sm text-red-500">{emailErrors.email.message}</p>
+                    )}
                   </div>
-                </div>
-              </form>
+
+                  <div className="mx-auto flex max-w-sm flex-col justify-center pt-2">
+                    <Button
+                      title="Send OTP"
+                      type="submit"
+                      width="w-full"
+                      loading={loader}
+                    />
+                    <div className="mt-4 flex justify-center text-sm">
+                      <Link href="/login" className="text-red-500 hover:underline">
+                        Back to Login
+                      </Link>
+                    </div>
+                  </div>
+                </form>
+              </div>
             </div>
-          </div>
-        )}
+          )}
 
         {/* STEP 2: VERIFY OTP */}
         {view === "verify-otp" && customerId !== null && (
