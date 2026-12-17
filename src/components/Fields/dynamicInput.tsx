@@ -54,7 +54,7 @@ const DynamicInput = <T extends FieldValues>({
           )}
         />
       </div>
-      {error && <p className="text-sm text-red-500">{error}</p>}
+      {error && <p className="no-custom-typography text-sm text-red-500">{error}</p>}
     </div>
   );
 };

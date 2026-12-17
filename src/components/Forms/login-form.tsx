@@ -74,11 +74,9 @@ export default function SignupFormDemo({
             id="email"
             placeholder="projectmayhem@fc.com"
             type="email"
+            error={errors.email?.message}
             {...register("email")}
           />
-          {errors.email && (
-            <p className="text-sm text-red-500">{errors.email.message}</p>
-          )}
         </LabelInputContainer>
         <LabelInputContainer className="mb-4">
           <Label required htmlFor="password">Password</Label>
@@ -86,13 +84,9 @@ export default function SignupFormDemo({
             id="password"
             placeholder="••••••••"
             type="password"
+            error={errors.user_password?.message}
             {...register("user_password")}
           />
-          {errors.user_password && (
-            <p className="text-sm text-red-500">
-              {errors.user_password.message}
-            </p>
-          )}
         </LabelInputContainer>
 
         <Button

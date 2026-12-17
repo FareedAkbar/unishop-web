@@ -97,15 +97,13 @@ export default function SignupFormDemo({
               placeholder="projectmayhem@fc.com"
               type="email"
               autoComplete="email"
+              error={errors.email?.message}
               {...register("email")}
               ref={(e) => {
                 register("email").ref(e);
                 firstInputRef(e); // Custom autofocus ref
               }}
             />
-            {errors.email && (
-              <p className="text-sm text-red-500">{errors.email.message}</p>
-            )}
           </LabelInputContainer>
           <LabelInputContainer className="mb-4">
             <Label required htmlFor="password">
@@ -117,13 +115,9 @@ export default function SignupFormDemo({
               type="password"
               onSubmit={handleSubmit(onSubmit)}
               autoComplete="current-password"
+              error={errors.user_password?.message}
               {...register("user_password")}
             />
-            {errors.user_password && (
-              <p className="text-sm text-red-500">
-                {errors.user_password.message}
-              </p>
-            )}
           </LabelInputContainer>
           <div className="mb-4 flex justify-end">
             <Link

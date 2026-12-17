@@ -192,11 +192,9 @@ export default function SignupFormDemo() {
                 id="first_name"
                 placeholder="Jane"
                 type="text"
+                error={errors.first_name?.message}
                 {...register("first_name")}
               />
-              {errors.first_name && (
-                <p className="text-xs text-red-500">{errors.first_name.message}</p>
-              )}
             </LabelInputContainer>
 
             <LabelInputContainer>
@@ -205,11 +203,9 @@ export default function SignupFormDemo() {
                 id="last_name"
                 placeholder="Doe"
                 type="text"
+                error={errors.last_name?.message}
                 {...register("last_name")}
               />
-              {errors.last_name && (
-                <p className="text-xs text-red-500">{errors.last_name.message}</p>
-              )}
             </LabelInputContainer>
             {/* Country Selection */}
             <LabelInputContainer>
@@ -238,7 +234,7 @@ export default function SignupFormDemo() {
                 )}
               />
               {errors.country && (
-                <p className="text-xs text-red-500">{errors.country.message}</p>
+                <p className="no-custom-typography text-xs text-red-500">{errors.country.message}</p>
               )}
             </LabelInputContainer>
 
@@ -257,16 +253,11 @@ export default function SignupFormDemo() {
                   }
                   placeholder=""
                   type="text"
+                  error={errors.phone_number?.message}
                   // value={getFieldValues(getValues("phone_number"))}
                   {...register("phone_number")}
                   className="pl-16" // increased padding for space
                 />
-
-                {errors.phone_number && (
-                  <p className="text-sm text-red-500">
-                    {errors.phone_number.message}
-                  </p>
-                )}
               </div>
             </LabelInputContainer>
           </div>
@@ -320,11 +311,9 @@ export default function SignupFormDemo() {
               id="email"
               placeholder="name@domain.com"
               type="email"
+              error={errors.email?.message}
               {...register("email")}
             />
-            {errors.email && (
-              <p className="text-xs text-red-500">{errors.email.message}</p>
-            )}
           </LabelInputContainer>
           <div className="sm:grid-cols-2 grid grid-cols-1 gap-2">
 
@@ -336,6 +325,7 @@ export default function SignupFormDemo() {
                 type="password"
                 showPassword={showPassword}
                 onToggleShowPassword={() => setShowPassword(!showPassword)}
+                error={errors.password?.message}
                 {...register("password")}
               />
               <div className="flex justify-between items-center mt-1 text-xs">
@@ -346,9 +336,6 @@ export default function SignupFormDemo() {
                   </span>
                 </span>
               </div>
-              {errors.password && (
-                <p className="text-xs text-red-500">{errors.password.message}</p>
-              )}
             </LabelInputContainer>
 
             <LabelInputContainer>
@@ -359,11 +346,9 @@ export default function SignupFormDemo() {
                 type="password"
                 showPassword={showPassword}
                 onToggleShowPassword={() => setShowPassword(!showPassword)}
+                error={errors.confirm_password?.message}
                 {...register("confirm_password")}
               />
-              {errors.confirm_password && (
-                <p className="text-xs text-red-500">{errors.confirm_password.message}</p>
-              )}
             </LabelInputContainer>
           </div>
 

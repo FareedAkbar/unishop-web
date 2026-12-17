@@ -84,9 +84,9 @@ export default function VerifyOTPForm({ loginResponse }: LoginFormProps) {
             id="otp"
             placeholder="Please enter OTP"
             type="string"
+            error={errors.otp?.message}
             {...register("otp")}
           />
-          {errors.otp && <p className="text-red-500 text-sm">{errors.otp.message}</p>}
         </LabelInputContainer>
 
         <button

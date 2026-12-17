@@ -111,7 +111,7 @@ export default function ReviewForm({ submitValues, submitLoader }: FormProps) {
             {...register("review")}
           />
           {errors.review && (
-            <p className="text-sm text-red-500">{errors.review.message}</p>
+            <p className="no-custom-typography text-sm text-red-500">{errors.review.message}</p>
           )}
         </LabelInputContainer>
 
