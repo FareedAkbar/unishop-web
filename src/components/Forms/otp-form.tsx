@@ -156,7 +156,7 @@ const OTPVerificationForm = ({ loginResponse, onSuccess, isSignup }: Props) => {
 
   return (
     <div className="flex items-center justify-center bg-transparent pt-20 lg:h-screen lg:pt-0">
-      <div className="w-full max-w-sm rounded-2xl border bg-white p-8 dark:bg-slate-800">
+      <div className="w-full max-w-sm rounded-2xl border border-gray-200 dark:border-slate-800 bg-white p-8 dark:bg-slate-900">
         <h2 className="mb-4 text-center text-2xl font-bold">
           OTP Verification
         </h2>

@@ -90,11 +90,9 @@ export default function BooknetFormLogin({
             id="Username"
             placeholder="Enter username"
             type="text"
+            error={errors.username?.message}
             {...register("username")}
           />
-          {errors.username && (
-            <p className="text-sm text-red-500">{errors.username.message}</p>
-          )}
         </LabelInputContainer>
         <LabelInputContainer className="mb-4">
           <Label required htmlFor="address">Password</Label>
@@ -102,11 +100,9 @@ export default function BooknetFormLogin({
             id="Password"
             placeholder="******"
             type="text"
+            error={errors.password?.message}
             {...register("password")}
           />
-          {errors.password && (
-            <p className="text-sm text-red-500">{errors.password.message}</p>
-          )}
         </LabelInputContainer>
 
         <div className="mx-auto flex flex-col justify-center">

@@ -78,7 +78,7 @@ export default function SignupFormDemo({
 
   return (
     <div className="flex items-center justify-center bg-transparent pt-20 lg:h-screen lg:pt-0">
-      <div className="z-30 mx-auto w-full max-w-md rounded-xl border bg-white p-4 shadow-input dark:bg-slate-800 md:rounded-2xl md:p-8">
+      <div className="z-30 mx-auto w-full max-w-md rounded-xl border border-gray-200 dark:border-slate-800 bg-white p-4 shadow-input dark:bg-slate-900 md:rounded-2xl md:p-8">
         {/* {loader && <Spinner />} */}
         <h2 className="text-xl font-bold text-neutral-800 dark:text-neutral-200">
           Pulse Perks Login
@@ -97,15 +97,13 @@ export default function SignupFormDemo({
               placeholder="projectmayhem@fc.com"
               type="email"
               autoComplete="email"
+              error={errors.email?.message}
               {...register("email")}
               ref={(e) => {
                 register("email").ref(e);
                 firstInputRef(e); // Custom autofocus ref
               }}
             />
-            {errors.email && (
-              <p className="text-sm text-red-500">{errors.email.message}</p>
-            )}
           </LabelInputContainer>
           <LabelInputContainer className="mb-4">
             <Label required htmlFor="password">
@@ -117,13 +115,9 @@ export default function SignupFormDemo({
               type="password"
               onSubmit={handleSubmit(onSubmit)}
               autoComplete="current-password"
+              error={errors.user_password?.message}
               {...register("user_password")}
             />
-            {errors.user_password && (
-              <p className="text-sm text-red-500">
-                {errors.user_password.message}
-              </p>
-            )}
           </LabelInputContainer>
           <div className="mb-4 flex justify-end">
             <Link

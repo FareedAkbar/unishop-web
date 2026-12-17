@@ -150,7 +150,7 @@ const ProductsSection: React.FC<ProductsSectionProps> = ({
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white sm:text-4xl">
               <div className="flex items-center pb-2">
                 <div className="mr-2 h-8 w-4 rounded bg-red-500 sm:h-10 sm:w-4" />
-                <span className="text-xl text-red-500 sm:text-3xl">
+                <span className="text-xl text-black dark:text-white sm:text-2xl">
                   {headingPartOne}
                 </span>
               </div>

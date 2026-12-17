@@ -441,7 +441,7 @@ export default function CheckoutForm({
   }, [errors]);
 
   return (
-    <div className="mx-auto w-full rounded-lg border border-gray-500 bg-white p-4 shadow-input dark:bg-slate-800 md:rounded-2xl md:p-8">
+    <div className="mx-auto w-full rounded-lg border dark:border-gray-500 shadow-lg bg-gray-50 p-4 dark:bg-slate-900 md:rounded-2xl md:p-8">
       <h2 className="text-xl font-bold text-neutral-800 dark:text-neutral-200">
         {title}
       </h2>
@@ -462,11 +462,9 @@ export default function CheckoutForm({
               placeholder="projectmayhem@fc.com"
               type="email"
               value={checkoutData?.email ?? ""}
+              error={errors.email?.message}
               {...register("email")}
             />
-            {errors.email && (
-              <p className="text-sm text-red-500">{errors.email.message}</p>
-            )}
           </LabelInputContainer>
         )}
 
@@ -489,7 +487,7 @@ export default function CheckoutForm({
           </div>
         )}
         {!showFormFields && billing_address?.[0] && (
-          <ScrollArea className="mb-2 mt-2 h-[20rem] flex-1 rounded-lg border border-gray-500 p-4 dark:bg-slate-800">
+          <ScrollArea className="mb-2 mt-2 h-[19rem] flex-1 rounded-xl border dark:border-gray-500  p-4 dark:bg-slate-800">
             {billing_address?.map((item, index) => (
               <React.Fragment key={index}>
                 <div className="m-2 rounded-lg border border-gray-400 dark:border-gray-600 bg-white p-2 shadow-input dark:bg-slate-900 md:rounded-2xl cursor-pointer" onClick={() => onChange(index)}>
@@ -542,11 +540,9 @@ export default function CheckoutForm({
                 id="address"
                 placeholder="123 Main St"
                 type="text"
+                error={errors.address?.message}
                 {...register("address")}
               />
-              {errors.address && (
-                <p className="text-sm text-red-500">{errors.address.message}</p>
-              )}
             </LabelInputContainer>
             <div className="mb-4 flex flex-col space-y-2 md:flex-row md:space-x-2 md:space-y-0">
               <LabelInputContainer>
@@ -557,13 +553,9 @@ export default function CheckoutForm({
                   id="postal_code"
                   placeholder="12345"
                   type="text"
+                  error={errors.postal_code?.message}
                   {...register("postal_code")}
                 />
-                {errors.postal_code && (
-                  <p className="text-sm text-red-500">
-                    {errors.postal_code.message}
-                  </p>
-                )}
               </LabelInputContainer>
               <LabelInputContainer>
                 {/* <Label htmlFor="country" required>
@@ -606,7 +598,7 @@ export default function CheckoutForm({
                           </SelectContent>
                         </RadixSelect>
                         {errors.country && (
-                          <p className="mt-1 text-sm text-red-500">{errors.country.message}</p>
+                          <p className="no-custom-typography mt-1 text-sm text-red-500">{errors.country.message}</p>
                         )}
                       </div>
                     )}
@@ -663,7 +655,7 @@ export default function CheckoutForm({
                         </SelectContent>
                       </RadixSelect>
                       {errors.state && (
-                        <p className="mt-1 text-sm text-red-500">{errors.state.message}</p>
+                        <p className="no-custom-typography mt-1 text-sm text-red-500">{errors.state.message}</p>
                       )}
                     </div>
                   )}
@@ -677,11 +669,9 @@ export default function CheckoutForm({
                   id="city"
                   placeholder=""
                   type="text"
+                  error={errors.city?.message}
                   {...register("city")}
                 />
-                {errors.city && (
-                  <p className="text-sm text-red-500">{errors.city.message}</p>
-                )}
               </LabelInputContainer>
             </div>
             <LabelInputContainer className="mb-4">
@@ -700,16 +690,11 @@ export default function CheckoutForm({
                   }
                   placeholder=""
                   type="text"
+                  error={errors.phone_number?.message}
                   // value={getFieldValues(getValues("phone_number"))}
                   {...register("phone_number")}
                   className="pl-16" // increased padding for space
                 />
-
-                {errors.phone_number && (
-                  <p className="text-sm text-red-500">
-                    {errors.phone_number.message}
-                  </p>
-                )}
               </div>
             </LabelInputContainer>
           </>
