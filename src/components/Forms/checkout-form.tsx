@@ -490,7 +490,7 @@ export default function CheckoutForm({
           <ScrollArea className="mb-2 mt-2 h-[19rem] flex-1 rounded-xl border dark:border-gray-500  p-4 dark:bg-slate-800">
             {billing_address?.map((item, index) => (
               <React.Fragment key={index}>
-                <div className="m-2 rounded-lg border border-gray-400 dark:border-gray-600 bg-white p-2 shadow-input dark:bg-slate-900 md:rounded-2xl cursor-pointer" onClick={() => onChange(index)}>
+                <div className={`m-2 rounded-lg border  p-2 shadow-input  md:rounded-2xl ${addressIndex === index ? "bg-red-500/20 border-red-500" : "bg-white dark:bg-slate-900 border-gray-400 dark:border-gray-600"} cursor-pointer`} onClick={() => onChange(index)}>
                   <label className="flex items-center gap-4 cursor-pointer">
                     <input
                       type="radio"
