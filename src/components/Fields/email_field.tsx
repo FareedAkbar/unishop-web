@@ -4,17 +4,20 @@ import { cn } from "~/lib/utils";
 import { useMotionTemplate, useMotionValue, motion } from "framer-motion";
 import { type get_address_from_email } from "~/types/checkoutForm";
 import { useAuthContext } from "~/Context/AuthContext";
+import { API_ROUTES } from "~/constants/api-routes";
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const InputEmail = React.forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement> & {
   value?: string; // New prop explicitly defined
   error?: string;
+  onMemberEmailDetected?: (email: string) => void;
+  onGuestEmailConfirmed?: (email: string) => void;
 }>(
-  ({ className, type = "email", value, error, ...props }, ref) => {
+  ({ className, type = "email", value, error, onMemberEmailDetected, onGuestEmailConfirmed, ...props }, ref) => {
     const radius = 100;
     const [visible, setVisible] = React.useState(false);
-    const { addBillingAddress } = useAuthContext();
+    const { addBillingAddress, isLoggedIn } = useAuthContext();
     const [debounceTimer, setDebounceTimer] = React.useState<NodeJS.Timeout | null>(null);
     const effectRan = React.useRef(false);
 
@@ -28,61 +31,98 @@ const InputEmail = React.forwardRef<HTMLInputElement, React.InputHTMLAttributes<
       mouseX.set(event.clientX - left);
       mouseY.set(event.clientY - top);
     };
-    const fetchData = async (email: string) => {
+
+    const fetchAddresses = async (email: string) => {
       try {
         const response = await fetch(
-          `${process.env.NEXT_PUBLIC_PASSKEY_BOOKNET}api/customer/address?email=${email}`,
+          `${process.env.NEXT_PUBLIC_PASSKEY_BOOKNET}api/customer/address?email=${encodeURIComponent(email)}`,
           {
             method: "GET",
             headers: {
               "Content-Type": "application/json",
               Authorization: `Bearer ${process.env.NEXT_PUBLIC_PASSKEY_TOKEN}`,
             },
-
           },
         );
 
         const result: get_address_from_email = (await response.json()) as get_address_from_email;
 
-        // Check if result has the expected structure
         if (result?.status) {
-          addBillingAddress(result?.data ?? null)
+          addBillingAddress(result?.data ?? null);
         } else {
-          console.error("Unexpected result structure api/customer/address?email:", result);
+          addBillingAddress(null);
         }
       } catch (error) {
         console.error("Error fetching api/customer/address?email:", error);
       }
     };
 
+    const fetchData = async (email: string) => {
+      const trimmedEmail = email.trim();
+      if (!emailRegex.test(trimmedEmail)) return;
+
+      if (isLoggedIn) {
+        void fetchAddresses(trimmedEmail);
+        return;
+      }
+
+      try {
+        const checkRes = await fetch(API_ROUTES.GUEST_CHECKOUT_CHECK_EMAIL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${process.env.NEXT_PUBLIC_PASSKEY_TOKEN}`,
+          },
+          body: JSON.stringify({ email: trimmedEmail }),
+        });
+
+        const checkJson = (await checkRes.json()) as {
+          status?: boolean;
+          data?: { exists?: boolean; is_member?: boolean; is_guest?: boolean };
+        };
+
+        if (checkJson?.status && checkJson?.data?.is_member) {
+          addBillingAddress(null);
+          onMemberEmailDetected?.(trimmedEmail);
+          return;
+        }
+
+        if (checkJson?.status && checkJson?.data?.is_guest) {
+          onGuestEmailConfirmed?.(trimmedEmail);
+          void fetchAddresses(trimmedEmail);
+          return;
+        }
+
+        addBillingAddress(null);
+        onGuestEmailConfirmed?.(trimmedEmail);
+      } catch (err) {
+        console.error("Error checking guest checkout email:", err);
+      }
+    };
+
     const callApi = async (email: string) => {
-      console.log(email)
-      void fetchData(email)
+      void fetchData(email);
     };
 
     React.useEffect(() => {
       if (effectRan.current) return;
-      if (!value) return
-      void fetchData(value)
+      if (!value || !isLoggedIn) return;
+      void fetchAddresses(value);
       effectRan.current = true;
-    }, [value])
-
+    }, [value, isLoggedIn]);
 
     const handleChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
-
-      const value = event.target.value;
-      //   setEmail(value);
+      const val = event.target.value;
 
       if (debounceTimer) {
         clearTimeout(debounceTimer);
       }
 
-      // Set a new timer
       const newTimer = setTimeout(() => {
-        if (emailRegex.test(value)) {
-          void callApi(value);
+        if (emailRegex.test(val.trim())) {
+          void callApi(val.trim());
         }
-      }, 2000);
+      }, 800);
 
       setDebounceTimer(newTimer);
     };

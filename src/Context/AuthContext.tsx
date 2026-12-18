@@ -73,6 +73,11 @@ interface AuthContextProps {
   loginWeb: (payload: Login) => Promise<VerifyOTPResponse | boolean>;
   sendOTP: (payload: SendOTP) => Promise<SendOTPResponse | boolean>;
   verifyOTP: (payload: VerifyOTP) => Promise<VerifyOTPResponse | boolean>;
+  loginWithVerifiedCustomer: (
+    customer: UserType,
+    authToken: string,
+    addresses?: address[] | null,
+  ) => void;
   CheckoutApi: (payload: CheckoutForm) => Promise<checkoutBooknetResponse>;
   register: (payload: Register) => Promise<boolean>;
   logout: () => Promise<void>;
@@ -370,6 +375,29 @@ const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
     }
 
     // lsClient.setItem("TOKEN", responsePayload.token);
+  };
+
+  const loginWithVerifiedCustomer = (
+    customer: UserType,
+    authToken: string,
+    addresses?: address[] | null,
+  ) => {
+    setIsLoggedIn(true);
+    setToken(authToken);
+    setUserInfo(customer);
+    lsClient.setItem("USER_INFO", customer);
+    lsClient.setItem("TOKEN", authToken);
+    lsClient.setItem("IS_LOGGED_IN", true);
+    if (addresses && addresses.length > 0) {
+      setBillingAddress(addresses);
+    }
+    if (cartItems && cartItems.length > 0) {
+      void calculateCart(cartItems, {
+        ...(checkoutData ?? ({} as CheckoutForm)),
+        customer_id: customer.customer_id,
+        customer_type: customer.customer_type,
+      });
+    }
   };
 
   const getGenre = async (): Promise<boolean> => {
@@ -1035,6 +1063,7 @@ const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
         token,
         sendOTP,
         verifyOTP,
+        loginWithVerifiedCustomer,
         CheckoutApi,
         checkEmail,
         verifySignupOTP,
