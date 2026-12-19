@@ -123,7 +123,7 @@ export default function CheckoutForm({
           description: `Verification code sent to ${memberEmailPending}`,
         });
       } else {
-        setOtpError(json?.message || "Failed to send OTP. Please try again.");
+        setOtpError(json?.message ?? "Failed to send OTP. Please try again.");
       }
     } catch {
       setOtpError("Failed to send OTP. Please try again.");
@@ -169,7 +169,7 @@ export default function CheckoutForm({
           description: "Welcome back! Member discounts and saved addresses are now active.",
         });
       } else {
-        setOtpError(json?.message || "Invalid or expired OTP.");
+        setOtpError(json?.message ?? "Invalid or expired OTP.");
       }
     } catch {
       setOtpError("OTP verification failed. Please try again.");
