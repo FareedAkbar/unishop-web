@@ -500,6 +500,11 @@ const MyComponent = () => {
     }
     setDetail(parseInt(id));
     setCurrentPage(1);
+    updateSearchParams({
+      detail: id,
+      name: genId?.category_name ?? null,
+      page: "1",
+    });
   };
 
   const type = [
