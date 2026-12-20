@@ -62,12 +62,12 @@ const MyComponent = () => {
             <p>
               Book Buyer & Events Coordinator / Academic Liaison Officer
               <span className="flex">
-                Anneliese Hennessy
+                Julia Del Bianco
                 <a
-                  href="mailto:ahennessy@uow.edu.au"
+                  href="mailto:jdbianco@uow.edu.au"
                   className="block pl-2 text-red-500 underline transition-colors"
                 >
-                  ahennessy@uow.edu.au
+                  jdbianco@uow.edu.au
                 </a>
               </span>
             </p>

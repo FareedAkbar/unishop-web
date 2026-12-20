@@ -104,6 +104,9 @@ function Footer() {
               Delivery and Click & Collect available
             </p>
             <p className="text-sm font-medium text-[#646464] dark:text-gray-300 dark:hover:text-red-500">
+              Reopen - 11th January 2027
+            </p>
+            <p className="text-sm font-medium text-[#646464] dark:text-gray-300 dark:hover:text-red-500">
               8:00am - 5:00pm
             </p>
             <p className="text-sm font-medium text-[#646464] dark:text-gray-300 dark:hover:text-red-500">
