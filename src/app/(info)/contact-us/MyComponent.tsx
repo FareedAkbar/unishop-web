@@ -59,7 +59,7 @@ const MyComponent = () => {
                 </a>
               </span>
             </p>
-            <p>
+            {/* <p>
               Book Buyer & Events Coordinator / Academic Liaison Officer
               <span className="flex">
                 Julia Del Bianco
@@ -70,7 +70,7 @@ const MyComponent = () => {
                   jdbianco@uow.edu.au
                 </a>
               </span>
-            </p>
+            </p> */}
           </div>
         </div>
 
