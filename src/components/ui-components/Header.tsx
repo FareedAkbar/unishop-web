@@ -1000,7 +1000,7 @@ const Header = () => {
   }, [headerCategory, categories]);
 
   const navCategories = React.useMemo<CustomCategoryItem[]>(() => {
-    const targets = ["TEXTBOOKS", "E-TEXTBOOKS", "BOOKS", "GIFTS", "MERCHANDISE"];
+    const targets = ["TEXTBOOKS", "E-TEXTBOOKS", "BOOKS", "GIFTS", "MERCHANDISE", "STATIONERY"];
     const result: CustomCategoryItem[] = [];
     targets.forEach(target => {
       const found = allCategoriesList.find(c => c.label === target);
